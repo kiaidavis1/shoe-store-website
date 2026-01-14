@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Shoe Rack</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+
+        .card img {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: red;
+            color: white;
+            border-radius: 50%;
+            padding: 3px 7px;
+        }
+
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25d366;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark bg-dark px-4">
+        <span class="navbar-brand">👟 The Shoe Rack 👠</span>
+        <button class="btn btn-outline-light position-relative" data-bs-toggle="modal" data-bs-target="#cartModal">
+            🛒 Cart <span class="cart-badge" id="cartCount">0</span>
+        </button>
+    </nav>
+
+    <div class="container mt-4">
+        <h2 class="text-center mb-4">Our Collection</h2>
+
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card">
+                    <img src="/images/p1.jpg" alt="Airforce shoe">
+                    <div class="card-body text-center">
+                        <h5>Nike Sneakers</h5>
+                        <p>KSh 3800</p>
+                        <button class="btn btn-dark" onclick="addToCart('Nike Sneakers',3800)">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card">
+                    <img src="/images/p2.jpg">
+                    <div class="card-body text-center">
+                        <h5>Leather Official</h5>
+                        <p>KSh 4,800</p>
+                        <button class="btn btn-dark" onclick="addToCart('Leather Official',4800)">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card">
+                    <img src="/images/p3.jpg">
+                    <div class="card-body text-center">
+                        <h5>Ladies Heels</h5>
+                        <p>KSh 2,500</p>
+                        <button class="btn btn-dark" onclick="addToCart('Ladies Heels',2500)">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card">
+                    <img src="/images/p5.jpg">
+                    <div class="card-body text-center">
+                        <h5>Casual Shoes</h5>
+                        <p>KSh 2,900</p>
+                        <button class="btn btn-dark" onclick="addToCart('Casual Shoes',2900)">Add</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-md-3">
+                <div class="card">
+                    <img src="/images/P6.jpg">
+                    <div class="card-body text-center">
+                        <h5>Open Shoes</h5>
+                        <p>Ksh 1200</p>
+                        <button class="btn btn-dark" onclick="addToCart('Open Shoes',1200)">Add</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-md-3">
+                <div class="card">
+                    <img src="/images/p7.jpg">
+                    <div class="card-body text-center">
+                        <h5>Kids Shoes</h5>
+                        <p>Ksh 1000</p>
+                        <button class="btn btn-dark" onclick="addToCart('Kids Shoes',1000)">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card">
+                    <img src="/images/P8.jpg">
+                    <div class="card-body text-center">
+                        <h5>Ladies Flat Shoes</h5>
+                        <p>Ksh 1400</p>
+                        <button class="btn btn-dark" onclick="addToCart('Ladies Flat Shoes',1400)">Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/254769807523?text=Hello%20I%20want%20to%20order%20from%20The%20Shoe%20Rack"
+            class="whatsapp-btn">
+            💬 WhatsApp Order
+        </a>
+
+        <!-- CART MODAL -->
+        <div class="modal fade" id="cartModal">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5>Shopping Cart</h5>
+                        <button class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <ul id="cartItems" class="list-group mb-3"></ul>
+                        <h5>Total: KSh <span id="total">0</span></h5>
+
+                        <input class="form-control mb-2" id="phone" placeholder="Phone Number">
+                        <button class="btn btn-success w-100" onclick="checkout()">Pay with M-Pesa</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <script>
+            let cart = [];
+            let total = 0;
+
+            function addToCart(name, price) {
+                cart.push({ name, price });
+                total += price;
+                document.getElementById("cartCount").innerText = cart.length;
+                updateCart();
+            }
+
+            function updateCart() {
+                let list = document.getElementById("cartItems");
+                list.innerHTML = "";
+                cart.forEach(i => {
+                    let li = document.createElement("li");
+                    li.className = "list-group-item d-flex justify-content-between";
+                    li.innerHTML = `${i.name} <strong>KSh ${i.price}</strong>`;
+                    list.appendChild(li);
+                });
+                document.getElementById("total").innerText = total;
+            }
+
+            function checkout() {
+                let orders = JSON.parse(localStorage.getItem("orders")) || [];
+                orders.push({
+                    items: cart,
+                    total: total,
+                    date: new Date().toLocaleString()
+                });
+                localStorage.setItem("orders", JSON.stringify(orders));
+                alert("Order placed successfully!");
+                cart = []; total = 0;
+                updateCart();
+                document.getElementById("cartCount").innerText = 0;
+            }
+        </script>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
